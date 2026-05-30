@@ -1,32 +1,21 @@
 import { Logo } from "@/components/Logo";
 import { CookFinder } from "@/components/CookFinder";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import {
-  ArrowRight,
   Calendar,
   Check,
-  ChevronDown,
-  ChevronRight,
   MapPin,
-  Play,
   Shield,
   Star,
 } from "@/components/Icons";
 
-const NAV = [
-  { label: "Find cooks", caret: true },
-  { label: "How it works", caret: false },
-  { label: "Pricing", caret: false },
-  { label: "For cooks", caret: false },
-  { label: "Cities", caret: true },
-];
-
 const TRUSTED = [
-  { name: "Bengaluru", sub: "Live" },
-  { name: "Mumbai", sub: "Live" },
-  { name: "Delhi NCR", sub: "Live" },
-  { name: "Hyderabad", sub: "Live" },
-  { name: "Pune", sub: "Live" },
-  { name: "Chennai", sub: "Soon" },
+  { name: "Meena's Kitchen, Indiranagar", sub: "" },
+  { name: "Ghar Tiffin Co.", sub: "" },
+  { name: "Annapurna Homefoods", sub: "" },
+  { name: "Swaad Ghar", sub: "" },
+  { name: "Rasoi Express", sub: "" },
+  { name: "Maa's Kitchen", sub: "" },
 ];
 
 const FEATURES = [
@@ -82,7 +71,7 @@ const TIERS = [
       "Menus, ratings & prices",
       "In-app chat",
     ],
-    cta: "Find a cook",
+    cta: "Join the waitlist",
     variant: "secondary" as const,
   },
   {
@@ -97,7 +86,7 @@ const TIERS = [
       "Hygiene-checked cooks",
       "Priority support",
     ],
-    cta: "Start a monthly plan",
+    cta: "Join the waitlist",
     variant: "primary" as const,
     featured: true,
     pill: "Most popular",
@@ -114,7 +103,7 @@ const TIERS = [
       "Headcount scaling",
       "Dedicated coordinator",
     ],
-    cta: "Plan an event",
+    cta: "Join the waitlist",
     variant: "dark" as const,
   },
 ];
@@ -127,26 +116,21 @@ export default function Home() {
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-6 md:px-10">
           <Logo size={32} />
           <div className="hidden items-center gap-6 md:flex">
-            {NAV.map((l) => (
-              <span
-                key={l.label}
-                className="flex cursor-pointer items-center gap-1 text-[14px] text-fg2 transition-colors hover:text-fg1"
-              >
-                {l.label}
-                {l.caret && <ChevronDown size={13} />}
-              </span>
-            ))}
+            <a
+              href="#pricing"
+              className="flex cursor-pointer items-center gap-1 text-[14px] text-fg2 transition-colors hover:text-fg1"
+            >
+              Pricing
+            </a>
           </div>
           <div className="flex items-center gap-2">
-            <button className="focus-ring rounded-[6px] px-3 py-2 text-[14px] text-fg2 transition-colors hover:bg-slate-50 hover:text-fg1">
-              Sign in
-            </button>
-            <button
+            <a
+              href="#waitlist"
               className="focus-ring rounded-[6px] px-4 py-2 text-[14px] font-medium text-bone transition-colors"
               style={{ background: "var(--slate-700)" }}
             >
-              Find a cook
-            </button>
+              Join the waitlist
+            </a>
           </div>
         </div>
       </nav>
@@ -175,23 +159,8 @@ export default function Home() {
               single dinner or a daily dabba, with menus, ratings, and prices upfront, and a free
               trial meal first.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <button
-                className="focus-ring inline-flex items-center gap-2 rounded-[8px] px-6 py-3.5 text-[15px] font-medium text-white transition-colors"
-                style={{ background: "var(--accent-700)" }}
-              >
-                Find a cook near you
-                <ArrowRight size={16} />
-              </button>
-              <button
-                className="focus-ring inline-flex items-center gap-2 rounded-[8px] border bg-white px-5 py-3.5 text-[15px] font-medium text-fg1 transition-colors hover:bg-slate-50"
-                style={{ borderColor: "var(--border-strong)" }}
-              >
-                <Play size={12} />
-                How it works
-                <ChevronRight size={14} />
-              </button>
-              <span className="text-[13px] text-fg3">Free trial meal · No card required</span>
+            <div id="waitlist" className="mt-9 scroll-mt-24">
+              <WaitlistForm source="CookSetu" />
             </div>
           </div>
 
@@ -205,7 +174,7 @@ export default function Home() {
       <section className="border-y bg-bone-50" style={{ borderColor: "var(--border)" }}>
         <div className="mx-auto max-w-[1240px] px-6 py-10 md:px-10">
           <div className="text-center text-[12px] tracking-[-0.005em] text-fg3">
-            <span className="text-fg1 font-medium">8,000 home cooks</span> serving fresh meals across
+            Trusted by home cooks and neighbourhood kitchens across India
           </div>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
             {TRUSTED.map((f) => (
@@ -215,9 +184,6 @@ export default function Home() {
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {f.name}
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.14em] text-fg3">
-                  {f.sub}
                 </span>
               </div>
             ))}
@@ -502,7 +468,8 @@ export default function Home() {
 
       {/* ═══ PRICING ═══════════════════════════════════════════ */}
       <section
-        className="mx-auto max-w-[1240px] border-t px-6 py-24 md:px-10 md:py-32"
+        id="pricing"
+        className="mx-auto max-w-[1240px] scroll-mt-20 border-t px-6 py-24 md:px-10 md:py-32"
         style={{ borderColor: "var(--border)" }}
       >
         <div className="mb-14 max-w-[760px]">
@@ -569,8 +536,9 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  className={`focus-ring mt-auto rounded-[8px] px-5 py-3 text-[14px] font-medium transition-colors`}
+                <a
+                  href="#waitlist"
+                  className={`focus-ring mt-auto rounded-[8px] px-5 py-3 text-center text-[14px] font-medium transition-colors`}
                   style={
                     t.variant === "primary"
                       ? { background: "var(--accent-700)", color: "white" }
@@ -584,7 +552,7 @@ export default function Home() {
                   }
                 >
                   {t.cta}
-                </button>
+                </a>
               </div>
             );
           })}
@@ -608,25 +576,10 @@ export default function Home() {
             className="mx-auto mt-5 max-w-[520px] text-[17px] leading-[1.55]"
             style={{ color: "rgba(244,233,214,0.72)" }}
           >
-            Start with a free trial meal. No card required. Find a verified cook near you today.
+            Join the waitlist and be first to find a verified home cook in your neighbourhood when we launch.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <button
-              className="focus-ring inline-flex items-center gap-2 rounded-[8px] px-7 py-4 text-[15px] font-medium text-white"
-              style={{ background: "var(--accent-700)" }}
-            >
-              Find a cook near you
-              <ArrowRight size={16} />
-            </button>
-            <button
-              className="focus-ring inline-flex items-center gap-2 rounded-[8px] border px-6 py-4 text-[15px] font-medium"
-              style={{
-                borderColor: "rgba(244,233,214,0.28)",
-                color: "var(--fg-on-dark)",
-              }}
-            >
-              Become a cook
-            </button>
+          <div className="mt-9 flex justify-center">
+            <WaitlistForm source="CookSetu" variant="dark" />
           </div>
         </div>
       </section>
@@ -636,55 +589,28 @@ export default function Home() {
         className="border-t"
         style={{ background: "var(--slate-950)", color: "var(--fg-on-dark)", borderColor: "rgba(255,255,255,0.08)" }}
       >
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] md:px-10">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-8 px-6 py-14 md:flex-row md:items-center md:px-10">
           <div>
             <Logo size={28} inverse />
-            <p className="mt-4 max-w-[300px] text-[13px] leading-[1.6]" style={{ color: "rgba(244,233,214,0.6)" }}>
+            <p className="mt-4 max-w-[320px] text-[13px] leading-[1.6]" style={{ color: "rgba(244,233,214,0.6)" }}>
               The bridge to verified home cooks in your neighbourhood — fresh, home-cooked meals for
               a night or for good.
             </p>
           </div>
-          {[
-            { h: "Product", items: ["Find a cook", "Free trial", "Monthly dabba", "Event catering", "Changelog"] },
-            { h: "For cooks", items: ["Become a cook", "Earnings", "Cook app", "Hygiene standards", "Community"] },
-            { h: "Cities", items: ["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Pune"] },
-            { h: "Company", items: ["About", "Customers", "Careers", "Contact"] },
-          ].map((col) => (
-            <div key={col.h}>
-              <div
-                className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em]"
-                style={{ color: "rgba(244,233,214,0.55)" }}
-              >
-                {col.h}
-              </div>
-              <ul className="space-y-2 text-[13px]">
-                {col.items.map((i) => (
-                  <li key={i}>
-                    <a
-                      href="#"
-                      className="transition-colors"
-                      style={{ color: "rgba(244,233,214,0.8)" }}
-                    >
-                      {i}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <a
+            href="#waitlist"
+            className="focus-ring inline-flex shrink-0 items-center justify-center rounded-[8px] px-6 py-3 text-[14px] font-medium text-white transition-colors"
+            style={{ background: "var(--accent-500)" }}
+          >
+            Join the waitlist
+          </a>
         </div>
         <div
           className="border-t"
           style={{ borderColor: "rgba(255,255,255,0.08)" }}
         >
-          <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-3 px-6 py-5 text-[12px] md:flex-row md:items-center md:px-10" style={{ color: "rgba(244,233,214,0.55)" }}>
+          <div className="mx-auto max-w-[1240px] px-6 py-5 text-[12px] md:px-10" style={{ color: "rgba(244,233,214,0.55)" }}>
             <span>© {new Date().getFullYear()} CookSetu, Inc. · Every cook is ID-verified and hygiene-checked; meals are prepared in home kitchens.</span>
-            <div className="flex gap-5">
-              <a href="#">Terms</a>
-              <a href="#">Privacy</a>
-              <a href="#">DPA</a>
-              <a href="#">Cookies</a>
-            </div>
           </div>
         </div>
       </footer>
